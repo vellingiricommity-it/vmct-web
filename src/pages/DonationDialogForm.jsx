@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+    Autocomplete,
     Box,
     Button,
     Dialog,
@@ -20,6 +21,7 @@ const SURFACE = "#FFFCF8";
 const ERROR = "#B3261E";
 
 const PAYMENT_MODES = ["Cash", "UPI", "Card", "Cheque", "Bank Transfer"];
+const YEARS = ["2027", "2026", "2025"];
 
 /* ---------- shared styles ---------- */
 
@@ -97,6 +99,7 @@ const emptyForm = {
     paymentMode: "",
     raisedBy: "",
     date: "",
+    year: "",
 };
 
 const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
@@ -116,6 +119,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                 paymentMode: donation.paymentMode ?? "",
                 raisedBy: donation.raisedBy ?? "",
                 date: toInputDate(donation.date),
+                year: String(donation.year ?? ""),
             });
             setTouched({});
             setSubmitted(false);
@@ -140,6 +144,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
         paymentMode: !form.paymentMode ? "Select the payment mode" : "",
         raisedBy: !form.raisedBy.trim() ? "Enter who raised the donation" : "",
         date: !form.date ? "Select the date" : "",
+        year: !form.year ? "Select the year" : "",
     };
 
     const show = (name) => (submitted || touched[name]) && Boolean(errors[name]);
@@ -160,6 +165,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
             paymentMode: form.paymentMode,
             raisedBy: form.raisedBy.trim(),
             date: toDisplayDate(form.date),
+            year: form.year,
         });
     };
 
@@ -167,6 +173,10 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
         onDelete(donation);
         setConfirmDelete(false);
     };
+
+    // If an older record has a year outside the list, keep it selectable
+    const yearOptions =
+        !form.year || YEARS.includes(form.year) ? YEARS : [form.year, ...YEARS];
 
     return (
         <Dialog
@@ -203,7 +213,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                         component="h2"
                         sx={{ fontWeight: 700, color: BRAND, lineHeight: 1.3 }}
                     >
-                        Edit Donation
+                        Edit Donation / நன்கொடைப் பதிவு திருத்தம்
                     </Typography>
                     <Typography variant="body2" sx={{ color: "#6B5A5F", mt: 0.25 }}>
                         Update the donation details below.
@@ -301,7 +311,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                 >
                     {/* Donor Name */}
                     <Field
-                        label="Donor Name"
+                        label="Donor Name / நன்கொடையாளர் பெயர்"
                         htmlFor="donorName"
                         required
                         error={show("donorName")}
@@ -317,25 +327,28 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                             error={show("donorName")}
                             helperText={helper("donorName")}
                             sx={inputSx}
-                        />
+                        />  
                     </Field>
 
                     {/* Locality */}
-                    <Field label="Locality" htmlFor="locality" sx={span(1, 3)}>
+                    <Field label="Locality / வசிப்பிடம்" required htmlFor="locality" sx={span(1, 3)}>
                         <TextField
                             id="locality"
                             fullWidth
+                            
                             placeholder="Enter locality"
                             value={form.locality}
                             onChange={setField("locality")}
-                            helperText=" "
-                            sx={inputSx}
+                            helperText="locality"
+                            sx={inputSx} 
+                            onBlur={markTouched("locality")}
+                            error={show("locality")}
                         />
                     </Field>
 
                     {/* Mobile */}
                     <Field
-                        label="Mobile"
+                        label="Mobile / தொலைபேசி எண்"
                         htmlFor="mobile"
                         required
                         error={show("mobile")}
@@ -364,7 +377,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
 
                     {/* Amount */}
                     <Field
-                        label="Amount"
+                        label="Amount / தொகை"
                         htmlFor="amount"
                         required
                         error={show("amount")}
@@ -396,7 +409,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
 
                     {/* Payment Mode */}
                     <Field
-                        label="Payment Mode"
+                        label="Payment Mode / கட்டண முறை"
                         htmlFor="paymentMode"
                         required
                         error={show("paymentMode")}
@@ -423,11 +436,11 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
 
                     {/* Raised By */}
                     <Field
-                        label="Raised By"
+                        label="Collected by / வசூலித்தவர்"
                         htmlFor="raisedBy"
                         required
                         error={show("raisedBy")}
-                        sx={span(1, 3)}
+                        sx={span(1, 2)}
                     >
                         <TextField
                             id="raisedBy"
@@ -444,11 +457,11 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
 
                     {/* Date */}
                     <Field
-                        label="Date"
+                        label="Date / தேதி"
                         htmlFor="date"
                         required
                         error={show("date")}
-                        sx={span(1, 3)}
+                        sx={span(1, 2)}
                     >
                         <TextField
                             id="date"
@@ -459,6 +472,35 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                             onBlur={markTouched("date")}
                             error={show("date")}
                             helperText={helper("date")}
+                            sx={inputSx}
+                        />
+                    </Field>
+
+                    {/* Year */}
+                    <Field
+                        label="Year / ஆண்டு"
+                        htmlFor="year"
+                        required
+                        error={show("year")}
+                        sx={span(1, 2)}
+                    >
+                        <Autocomplete
+                            id="year"
+                            options={yearOptions}
+                            value={form.year || null}
+                            onChange={(_, value) =>
+                                setForm((f) => ({ ...f, year: value ?? "" }))
+                            }
+                            onBlur={markTouched("year")}
+                            autoHighlight
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    placeholder="Select year"
+                                    error={show("year")}
+                                    helperText={helper("year")}
+                                />
+                            )}
                             sx={inputSx}
                         />
                     </Field>

@@ -365,7 +365,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
                     >
                         {/* Expense Type */}
                         <Field
-                            label="Expense Type"
+                            label="Expense Type / செலவு வகை"
                             htmlFor="expenseType"
                             required
                             error={show("expenseType")}
@@ -386,7 +386,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
 
                         {/* Amount */}
                         <Field
-                            label="Amount"
+                            label="Amount / செலவுத் தொகை"
                             htmlFor="amount"
                             required
                             error={show("amount")}
@@ -423,7 +423,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
 
                         {/* Year */}
                         <Field
-                            label="Year"
+                            label="Year / ஆண்டு"
                             htmlFor="year"
                             required
                             error={show("year")}
@@ -450,7 +450,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
 
                         {/* Payment Made By */}
                         <Field
-                            label="Payment Made By"
+                            label="Payment Made By / கட்டணம் செலுத்தியவர்"
                             htmlFor="paymentMadeBy"
                             required
                             error={show("paymentMadeBy")}
@@ -471,7 +471,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
 
                         {/* Description */}
                         <Field
-                            label="Expense Description"
+                            label="Expense Description / செலவின் விவரம்"
                             htmlFor="description"
                             sx={span(1, 3)}
                         >
@@ -487,7 +487,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
                         </Field>
 
                         {/* Paid To */}
-                        <Field label="Paid To" htmlFor="paidTo" sx={span(1, 3)}>
+                        <Field label="Paid To / பணம் பெற்றவர்" htmlFor="paidTo" sx={span(1, 3)}>
                             <TextField
                                 id="paidTo"
                                 fullWidth
@@ -500,7 +500,7 @@ const ExpenseDialogForm = ({ open, expense, onClose, onSave, onDelete }) => {
                         </Field>
 
                         {/* Bill Upload */}
-                        <Field label="Upload Bill" sx={span(2, 6)}>
+                        <Field label="Upload Bill / பில் பதிவேற்றம்" sx={span(2, 6)}>
                             <Box
                                 sx={{
                                     border: `1px dashed ${

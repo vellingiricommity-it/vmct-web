@@ -235,7 +235,7 @@ const ExpenseForm = () => {
                         lineHeight: 1.3,
                     }}
                 >
-                    New Expense
+                    New Expense / புதிய செலவுப் பதிவு
                 </Typography>
 
                 <Typography
@@ -267,7 +267,7 @@ const ExpenseForm = () => {
                 >
                     {/* Expense Type */}
                     <Field
-                        label="Expense Type"
+                        label="Expense Type / செலவு வகை"
                         htmlFor="expenseType"
                         required
                         error={show("expenseType")}
@@ -288,7 +288,7 @@ const ExpenseForm = () => {
 
                     {/* Amount */}
                     <Field
-                        label="Amount"
+                        label="Amount / செலவுத் தொகை"
                         htmlFor="amount"
                         required
                         error={show("amount")}
@@ -321,7 +321,7 @@ const ExpenseForm = () => {
 
                     {/* Year Dropdown */}
                     <Field
-                        label="Year"
+                        label="Year / ஆண்டு"
                         htmlFor="year"
                         required
                         error={show("year")}
@@ -348,7 +348,7 @@ const ExpenseForm = () => {
 
                     {/* Payment Made By */}
                     <Field
-                        label="Payment Made By"
+                        label="Payment Made By / கட்டணம் செலுத்தியவர்"
                         htmlFor="paymentMadeBy"
                         required
                         error={show("paymentMadeBy")}
@@ -371,7 +371,7 @@ const ExpenseForm = () => {
 
                     {/* Expense Description */}
                     <Field
-                        label="Expense Description"
+                        label="Expense Description / செலவின் விவரம்"
                         htmlFor="expenseDescription"
                         sx={span(1, 3)}
                     >
@@ -389,7 +389,7 @@ const ExpenseForm = () => {
 
                     {/* Paid To */}
                     <Field
-                        label="Paid To"
+                        label="Paid To / பணம் பெற்றவர்"
                         htmlFor="paidTo"
                         sx={span(1, 3)}
                     >
@@ -405,14 +405,17 @@ const ExpenseForm = () => {
 
                     {/* Bill Upload */}
                     <Field
-                        label="Upload Bill"
-                        sx={span(2, 6)}
+                        label="Upload Bill / பில் பதிவேற்றம்"
+                        
+                        sx={{
+                            ...span(2, 6),
+                            mt: 2, // margin top
+                        }}
                     >
                         <Box
                             sx={{
-                                border: `1px dashed ${
-                                    fileError ? ERROR : BORDER
-                                }`,
+                                border: `1px dashed ${fileError ? ERROR : BORDER
+                                    }`,
                                 borderRadius: 2,
                                 backgroundColor: SURFACE,
                                 p: 2,

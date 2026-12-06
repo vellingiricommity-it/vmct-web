@@ -159,7 +159,7 @@ const DonationForm = () => {
                     component="h2"
                     sx={{ fontWeight: 700, color: BRAND, lineHeight: 1.3 }}
                 >
-                    New donation
+                    New donation / புதிய நன்கொடை
                 </Typography>
             </Box>
 
@@ -183,7 +183,7 @@ const DonationForm = () => {
                     }}
                 >
                     <Field
-                        label="Donor name"
+                        label="Donor name / நன்கொடையாளர் பெயர்"
                         htmlFor="donorName"
                         required
                         error={show("donorName")}
@@ -204,7 +204,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Donor locality"
+                        label="Donor locality / நன்கொடையாளர் இடம்"
                         htmlFor="donorLocality"
                         required
                         error={show("donorLocality")}
@@ -224,7 +224,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Phone number"
+                        label="Mobile / தொலைபேசி எண்"
                         htmlFor="phoneNumber"
                         required
                         error={show("phoneNumber")}
@@ -256,7 +256,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Amount"
+                        label="Amount / தொகை"
                         htmlFor="amount"
                         required
                         error={show("amount")}
@@ -284,7 +284,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Year"
+                        label="Year / ஆண்டு"
                         htmlFor="year"
                         required
                         error={show("year")}
@@ -319,7 +319,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Raised by"
+                        label="Collected by / வசூலித்தவர்"
                         htmlFor="raisedBy"
                         required
                         error={show("raisedBy")}
@@ -339,7 +339,7 @@ const DonationForm = () => {
                     </Field>
 
                     <Field
-                        label="Payment mode"
+                        label="Payment mode / கட்டண முறை"
                         required
                         error={show("paymentMode")}
                         sx={span(2, 3)}

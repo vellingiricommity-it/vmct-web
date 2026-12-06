@@ -149,7 +149,7 @@ const Expenses = () => {
                                             mb: 0.75,
                                         }}
                                     >
-                                       Expense Year
+                                       Expense Year / செலவு ஆண்டு
                                     </Typography>
 
                                     <Autocomplete

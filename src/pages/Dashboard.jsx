@@ -164,7 +164,7 @@ const Dashboard = () => {
                 }}
               >
                 {/* Left - Donation Year */}
-                <Box sx={{ width: { xs: "100%", sm: 220 } }}>
+                <Box sx={{ width: { xs: "100%", sm: 300 } }}>
                   <Typography
                     sx={{
                       fontSize: 13,
@@ -173,7 +173,7 @@ const Dashboard = () => {
                       mb: 0.75,
                     }}
                   >
-                    Donation Year
+                    Donation Year / நன்கொடை ஆண்டு
                   </Typography>
 
                   <Autocomplete
